@@ -1,0 +1,51 @@
+<div class="row mb-4">
+  <div class="col">
+    <h5><i class="fas fa-car me-2"></i>Available Cars</h5>
+    <p class="lead">Browse our selection of quality vehicles for rent</p>
+  </div>
+</div>
+
+<div class="row">
+  {{#if cars.length}}
+    {{#each cars}}
+      <div class="col-md-4">
+        <div class="card car-card">
+          <div class="card-body">
+            {{#if available}}
+              <span class="badge bg-success status-badge">Available</span>
+            {{else}}
+              <span class="badge bg-danger status-badge">Rented</span>
+            {{/if}}
+
+            <h5 class="card-title">{{brand}} {{model}}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">Year: {{year}}</h6>
+
+            <div class="mt-3">
+              <a href="/cars/{{_id}}" class="btn btn-primary btn-sm">
+                <i class="fas fa-info-circle me-1"></i>Details
+              </a>
+              <a href="/edit-car/{{_id}}" class="btn btn-warning btn-sm">
+                <i class="fas fa-edit me-1"></i>Edit
+              </a>
+              <a href="/delete-car/{{_id}}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this car?')">
+                <i class="fas fa-trash me-1"></i>Delete
+              </a>
+
+              {{#if available}}
+                <a href="/book-car/{{_id}}" class="btn btn-success btn-sm mt-2">
+                  <i class="fas fa-calendar-check me-1"></i>Book Now
+                </a>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      </div>
+    {{/each}}
+  {{else}}
+    <div class="col">
+      <div class="alert alert-info">
+        <i class="fas fa-info-circle me-2"></i>No cars available at the moment. Please check back later or <a href="/add-car">add a new car</a>.
+      </div>
+    </div>
+  {{/if}}
+</div>

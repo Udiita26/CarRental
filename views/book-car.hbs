@@ -1,0 +1,26 @@
+{{!-- <h2>Book {{car.brand}} {{car.model}}</h2>
+<form action="/book-car/{{car._id}}" method="POST">
+  <input type="text" name="customerName" placeholder="Your Name" required>
+  <input type="text" name="contact" placeholder="Contact Number" required>
+  <input type="date" name="startDate" required>
+  <input type="date" name="endDate" required>
+  <button type="submit">Book Now</button>
+</form> --}}
+
+
+<h2>Book {{car.brand}} {{car.model}}</h2>
+<form action="/book-car/{{car._id}}" method="POST">
+  <label>Name:</label>
+  <input type="text" name="userName" required>
+
+  <label>Contact:</label>
+  <input type="text" name="userContact" required>
+
+  <label>Start Date:</label>
+  <input type="date" name="startDate" required>
+
+  <label>End Date:</label>
+  <input type="date" name="endDate" required>
+
+  <button type="submit">Book Now</button>
+</form>
